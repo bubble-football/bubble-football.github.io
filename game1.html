@@ -69,7 +69,7 @@
         <div class="score-board"><span class="score-p" id="score-p">0</span> : <span class="score-a" id="score-a">0</span></div>
         <div style="text-align: right;"><span style="font-size:10px;color:#64748b;display:block;">Время</span><span id="timer" class="timer-val">30s</span></div>
     </div>
-    <div class="arena-container"><canvas id="arenaCanvas" width="360" height="480"></canvas><div id="overlay-alert"><h2 id="alert-text" class="alert-text">ГОЛ! ⚽💥</h2><div id="alert-sub" class="alert-sub"></div></div></div>
+    <div class="arena-container"><canvas id="arenaCanvas" width="360" height="480"></canvas><div id="overlay-alert"><h2 id="alert-text" class="alert-text">GOAL! ⚽💥</h2><div id="alert-sub" class="alert-sub"></div></div></div>
     <div class="hint">CONTROLS: DRAG THE BLUE BUMPER AND RELEASE TO SHOOT</div>
 <script>
 const canvas = document.getElementById('arenaCanvas');
@@ -89,7 +89,7 @@ document.getElementById('buy-energy-btn').addEventListener('click', () => {
 });
 
 function startMatch() {
-    if (energy <= 0) { alert('Нет энергии!'); return; }
+    if (energy <= 0) { alert('No energy!'); return; }
     if (energy !== 999) { energy--; document.getElementById('energy-count').innerText = energy + " / 3"; }
     document.getElementById('menu-screen').classList.add('hidden');
     document.getElementById('opponent-name').innerText = opponents[currentStage - 1];
@@ -114,15 +114,15 @@ function endMatch() {
     alertBox.style.display = 'flex';
     if (pScore > aScore) {
         if (currentStage === 3) {
-            alertText.innerText = "🏆 ЧЕМПИОН! 🏆"; alertSub.innerText = "Вы выиграли Кубок!"; currentStage = 1;
+            alertText.innerText = "🏆 CHAMPION! 🏆"; alertSub.innerText = "You have won the Cup!"; currentStage = 1;
             ['stage-semi','stage-final','line-1','line-2'].forEach(id=>document.getElementById(id).classList.remove('active'));
         } else {
-            alertText.innerText = "🎉 ПОБЕДА! 🎉"; alertSub.innerText = "Вы прошли дальше.";
+            alertText.innerText = "🎉 VICTORY! 🎉"; alertSub.innerText = "You have advanced to the next stage.";
             if (currentStage === 1) { document.getElementById('stage-semi').classList.add('active'); document.getElementById('line-1').classList.add('active'); }
             else if (currentStage === 2) { document.getElementById('stage-final').classList.add('active'); document.getElementById('line-2').classList.add('active'); }
             currentStage++;
         }
-    } else { alertText.innerText = "💥 DEFEAT! 💥"; alertSub.innerText = "Попробуйте снова!"; }
+    } else { alertText.innerText = "💥 DEFEAT! 💥"; alertSub.innerText = "Try again!"; }
     setTimeout(() => { alertBox.style.display = 'none'; document.getElementById('menu-screen').classList.remove('hidden'); }, 3000);
 }
 canvas.addEventListener('mousedown', startTouch); canvas.addEventListener('mousemove', moveTouch); canvas.addEventListener('mouseup', endTouch);
@@ -165,7 +165,7 @@ function goal(winner) {
     document.getElementById('score-p').innerText = pScore; 
     document.getElementById('score-a').innerText = aScore; 
     const overlay = document.getElementById('overlay-alert'); 
-    document.getElementById('alert-text').innerText = "ГОЛ! ⚽💥"; 
+    document.getElementById('alert-text').innerText = "GOAL! ⚽💥"; 
     document.getElementById('alert-sub').innerText = ""; 
     overlay.style.display = 'flex'; 
     setTimeout(() => { overlay.style.display = 'none'; resetPositions(); if(matchTimer > 0) gameActive = true; }, 1200); 
